@@ -1,0 +1,333 @@
+/* Palette et typographie inspirées du faire-part « Elle a dit Oui » : encre noire, papier blanc. */
+:root {
+  --encre: #111111;
+  --encre-douce: #555555;
+  --papier: #fbfaf7;
+  --filet: #d9d6cf;
+  --erreur: #9b1c1c;
+  --serif: "Cormorant Garamond", "Garamond", "Times New Roman", serif;
+  --script: "Mrs Saint Delafield", "Brush Script MT", cursive;
+  --largeur: 38rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; }
+
+/* Chiffres alignés dans les capitales (Cormorant a des chiffres « elzéviriens » par défaut) */
+.prenom, .bouton, .menu, .section h2, .champ label, .champ legend, .carte h3, .programme .heure, input { font-variant-numeric: lining-nums; }
+[hidden] { display: none !important; }
+
+/* ---------- Accueil ---------- */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: 4rem 1.25rem 5rem;
+  overflow: hidden;
+}
+.hero-inner { width: 100%; text-align: center; }
+
+.prenom {
+  margin: 0;
+  font-size: clamp(1.15rem, 4.2vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  padding-left: 0.38em; /* compense l'espacement de la dernière lettre */
+}
+
+.oui-wrap {
+  position: relative;
+  height: clamp(7rem, 30vw, 11rem);
+  display: grid;
+  place-items: center;
+  margin: 0.25rem 0;
+}
+.trait {
+  position: absolute;
+  left: -1.25rem; right: -1.25rem;
+  top: 50%;
+  width: calc(100% + 2.5rem);
+  height: 40%;
+  transform: translateY(-38%);
+  color: var(--encre);
+}
+.oui {
+  position: relative;
+  font-family: var(--script);
+  font-size: clamp(6rem, 30vw, 10.5rem);
+  line-height: 1;
+  padding: 0 0.15em;
+  transform: translateY(-0.06em);
+  -webkit-text-stroke: 0.6px var(--encre); /* trait un peu plus appuyé, façon pinceau */
+}
+
+.date-lettres {
+  margin: 4.5rem 0 2.5rem;
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  white-space: pre-line;
+}
+
+.bouton-clair { min-width: 12rem; }
+.avant-le { margin: 0.75rem 0 0; font-style: italic; color: var(--encre-douce); }
+
+.defiler {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  text-decoration: none;
+  font-size: 1.4rem;
+  color: var(--encre-douce);
+  padding: 0.5rem 1rem;
+}
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.95rem 1.4rem;
+  border: 1px solid var(--encre);
+  background: transparent;
+  color: var(--encre);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.bouton:hover, .bouton:focus-visible { background: var(--encre); color: var(--papier); }
+.bouton-plein { background: var(--encre); color: var(--papier); width: 100%; }
+.bouton-plein:hover, .bouton-plein:focus-visible { background: #333; }
+.bouton-plein:disabled { opacity: 0.6; cursor: wait; }
+
+:focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; }
+
+/* ---------- Menu ---------- */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.4rem;
+  padding: 0.85rem 1rem;
+  background: rgba(251, 250, 247, 0.94);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--filet);
+  border-bottom: 1px solid var(--filet);
+}
+.menu a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.2rem 0;
+}
+.menu a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Sections ---------- */
+.section {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 5rem 1.5rem 1rem;
+  scroll-margin-top: 3rem;
+}
+.section h2 {
+  margin: 0 0 0.5rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+.section h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--encre);
+  margin: 1rem auto 0;
+}
+.sous-titre {
+  text-align: center;
+  font-style: italic;
+  color: var(--encre-douce);
+  margin: 1rem 0 2.5rem;
+}
+.texte-centre { text-align: center; }
+
+/* Photo : tirage noir et blanc avec un passe-partout blanc */
+.photo {
+  max-width: 26rem;
+  margin: 4.5rem auto 0;
+  padding: 0 1.5rem;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #e9e7e2;
+  border: 0.75rem solid #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -12px rgba(0, 0, 0, 0.18);
+}
+.photo + .section { padding-top: 4rem; }
+
+/* Programme */
+.programme { list-style: none; margin: 0; padding: 0; }
+.programme li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--filet);
+}
+.programme li:last-child { border-bottom: 0; }
+.programme .heure { font-style: italic; font-size: 1.25rem; }
+.programme .titre { font-weight: 600; letter-spacing: 0.06em; }
+.programme .detail { display: block; color: var(--encre-douce); }
+.programme .note { display: block; font-style: italic; font-size: 0.95rem; color: var(--encre-douce); }
+
+/* Lieux */
+.cartes { display: grid; gap: 1.5rem; }
+.carte {
+  text-align: center;
+  padding: 1.75rem 1.25rem;
+  border: 1px solid var(--filet);
+  background: #fff;
+}
+.carte h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.carte address { font-style: normal; color: var(--encre-douce); }
+.carte .note { font-style: italic; font-size: 0.95rem; margin: 0.5rem 0 0; }
+.carte .itineraires { margin: 1rem 0 0; display: flex; justify-content: center; gap: 1.5rem; }
+.carte .itineraires a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-underline-offset: 4px;
+}
+
+/* Listes simples (hébergement, contacts) */
+.liste-simple, .contacts { list-style: none; margin: 0; padding: 0; text-align: center; }
+.liste-simple li, .contacts li { padding: 0.9rem 0; border-bottom: 1px solid var(--filet); }
+.liste-simple li:last-child, .contacts li:last-child { border-bottom: 0; }
+.liste-simple .nom, .contacts .nom { font-weight: 600; letter-spacing: 0.06em; }
+.liste-simple .detail { display: block; color: var(--encre-douce); font-style: italic; }
+.contacts a { text-underline-offset: 4px; }
+
+/* ---------- Formulaire ---------- */
+.section-reponse { padding-bottom: 3rem; }
+form { margin-top: 1rem; }
+.champ { margin: 0 0 1.75rem; border: 0; padding: 0; min-width: 0; }
+.champ label, .champ legend {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+.requis { color: var(--encre-douce); }
+.facultatif { text-transform: none; letter-spacing: 0; font-weight: 400; font-style: italic; color: var(--encre-douce); }
+
+input[type="text"], input[type="number"], textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1.1rem; /* ≥ 16px : évite le zoom automatique sur iPhone */
+  color: var(--encre);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--encre);
+  border-radius: 0;
+  padding: 0.45rem 0.1rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+textarea { border: 1px solid var(--filet); padding: 0.6rem 0.7rem; resize: vertical; background: #fff; }
+input::placeholder, textarea::placeholder { color: #9a978f; font-style: italic; }
+input:focus, textarea:focus { outline: none; border-color: var(--encre); box-shadow: 0 1px 0 0 var(--encre); }
+textarea:focus { box-shadow: 0 0 0 1px var(--encre); }
+.invalide { border-color: var(--erreur) !important; box-shadow: 0 1px 0 0 var(--erreur) !important; }
+
+.rangee { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+.choix { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.pastille { position: relative; display: block; cursor: pointer; margin: 0 !important; }
+.pastille input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pastille span {
+  display: block;
+  text-align: center;
+  padding: 0.9rem 0.5rem;
+  border: 1px solid var(--encre);
+  font-size: 1.05rem;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 500;
+  transition: background-color 0.15s, color 0.15s;
+}
+.pastille input:checked + span { background: var(--encre); color: var(--papier); }
+.pastille input:focus-visible + span { outline: 2px solid var(--encre); outline-offset: 3px; }
+.choix.invalide-groupe .pastille span { border-color: var(--erreur); }
+
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.erreur { color: var(--erreur); font-style: italic; min-height: 1.5em; margin: 0 0 1rem; text-align: center; }
+
+.merci, .clos, .deja-repondu { text-align: center; padding: 2rem 1rem; border: 1px solid var(--filet); background: #fff; }
+.merci:focus { outline: none; }
+.merci-titre { font-family: var(--script); font-size: 4.5rem; line-height: 1; margin: 0 0 1rem; }
+.note-demo { font-size: 0.9rem; font-style: italic; color: var(--erreur); }
+.deja-repondu { margin-bottom: 2rem; }
+.lien-bouton {
+  font: inherit;
+  font-style: italic;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  color: var(--encre);
+}
+
+/* ---------- Pied de page ---------- */
+.pied { text-align: center; padding: 4rem 1rem 3rem; color: var(--encre-douce); font-size: 0.95rem; }
+.oui-petit { font-family: var(--script); font-size: 3.5rem; line-height: 1; margin: 0 0 0.5rem; color: var(--encre); }
+
+/* ---------- Écrans plus larges ---------- */
+@media (min-width: 700px) {
+  .cartes { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .section { padding-top: 6.5rem; }
+}

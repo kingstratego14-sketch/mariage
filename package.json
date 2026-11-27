@@ -1,0 +1,16 @@
+{
+  "name": "bk-mariage",
+  "private": true,
+  "type": "module",
+  "description": "Mini-site de mariage avec formulaire de réponse et QR code pour le faire-part",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "qr": "node tools/make-qr.mjs"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.5"
+  }
+}
