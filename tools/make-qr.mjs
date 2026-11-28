@@ -1,5 +1,5 @@
 // Génère le QR code du carton réponse, puis le relit pour vérifier qu'il mène bien à la bonne adresse.
-//   Utilisation : npm run qr -- https://<utilisateur>.github.io/mariage/
+//   Utilisation : npm run qr -- https://mariage-bk.github.io/
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -9,7 +9,7 @@ import jsQR from "jsqr";
 
 const url = process.argv[2];
 if (!url || !/^https:\/\/\S+$/.test(url)) {
-  console.error("Indiquez l'adresse complète du site, ex. : npm run qr -- https://exemple.github.io/mariage/");
+  console.error("Indiquez l'adresse complète du site, ex. : npm run qr -- https://mariage-bk.github.io/");
   process.exit(1);
 }
 

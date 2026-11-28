@@ -55,12 +55,12 @@ Une liste vide `[]` masque la section.
 
 ## Étape 2 — Mettre le site en ligne (GitHub Pages)
 
-1. Créez un compte gratuit sur <https://github.com/signup>.
-   - Le nom d'utilisateur choisi apparaîtra dans l'adresse du site : `https://<nom>.github.io/mariage/`.
-2. Dites à Claude que le compte est prêt.
-   - Claude installe l'outil GitHub (`winget install GitHub.cli`).
-   - Vous lancez vous-même la connexion avec `gh auth login`, en choisissant « GitHub.com », « HTTPS », puis « Login with a web browser ».
-3. Claude crée ensuite le dépôt public `mariage`, publie le site depuis le dossier `/docs` et vérifie qu'il est en ligne.
+✅ **Fait.** Le site est en ligne à l'adresse **<https://mariage-bk.github.io/>**.
+- Organisation GitHub : `mariage-bk`.
+- Dépôt : <https://github.com/mariage-bk/mariage-bk.github.io>, publié depuis le dossier `/docs` de la branche `main`.
+- Chaque modification envoyée sur GitHub (`git push`) met le site à jour en une minute environ. L'adresse ne change pas.
+
+> ⚠️ **Ne renommez ni l'organisation ni le dépôt** une fois les cartons imprimés : l'adresse du QR code ne fonctionnerait plus.
 
 > Le dépôt est public, car c'est la condition pour que GitHub Pages soit gratuit.
 > - Il ne contient **aucune réponse d'invité** : elles restent dans votre Google Sheet privée.
@@ -70,10 +70,10 @@ Une liste vide `[]` masque la section.
 
 ## Étape 3 — Le QR code
 
-**Une fois le site en ligne**, Claude lance :
+✅ **Fait** pour l'adresse `https://mariage-bk.github.io/`. Pour le refaire :
 
 ```
-npm run qr -- https://<nom>.github.io/mariage/
+npm run qr -- https://mariage-bk.github.io/
 ```
 
 Cela produit deux fichiers dans le dossier `qr/` :
