@@ -31,12 +31,20 @@ const ENTETES = [
   "Message",
 ];
 
+// Garde-fous contre les envois en masse (bien au-dessus d'un usage normal par les invités)
+const MAX_PAR_MINUTE = 20;
+const MAX_PAR_6H = 150; // le cache Google ne garde rien plus de 6 h
+const TAILLE_MAX_OCTETS = 10000;
+
 /* ---------- Réception d'une réponse ---------- */
 function doPost(e) {
   const verrou = LockService.getScriptLock();
   try {
     verrou.waitLock(15000);
-    const d = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    const brut = (e && e.postData && e.postData.contents) || "{}";
+    if (brut.length > TAILLE_MAX_OCTETS) return json_({ ok: false, error: "trop long" });
+    if (!quota_()) return json_({ ok: false, error: "trop de réponses, réessayez plus tard" });
+    const d = JSON.parse(brut);
 
     // Piège à robots : on fait semblant d'accepter, sans rien enregistrer.
     if (d.website) return json_({ ok: true });
@@ -139,6 +147,20 @@ function installer() {
 }
 
 /* ---------- Outils ---------- */
+
+// Compte les envois par minute et par tranche de 6 h ; renvoie false si un plafond est dépassé.
+function quota_() {
+  const cache = CacheService.getScriptCache();
+  const maintenant = new Date();
+  const cleMinute = "m" + Math.floor(maintenant.getTime() / 60000);
+  const cle6h = "h" + Math.floor(maintenant.getTime() / 21600000);
+  const parMinute = Number(cache.get(cleMinute) || 0);
+  const par6h = Number(cache.get(cle6h) || 0);
+  if (parMinute >= MAX_PAR_MINUTE || par6h >= MAX_PAR_6H) return false;
+  cache.put(cleMinute, String(parMinute + 1), 120);
+  cache.put(cle6h, String(par6h + 1), 21600);
+  return true;
+}
 function onglet_(nom) {
   const ss = SpreadsheetApp.getActive();
   return ss.getSheetByName(nom) || ss.insertSheet(nom);
